@@ -20,6 +20,7 @@ jobs:
           mkdir -p pojarush/horizon/target/mods/mod
           cp -r fonte/durability-hud/. pojarush/horizon/target/mods/mod/
           cd pojarush/horizon/target/mods/mod
+          rm -rf tests .github
           ../../debug/cargo-horizon-mod horizon-mod build --wasm
       - uses: actions/upload-artifact@v4
         with:
