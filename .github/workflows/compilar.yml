@@ -1,0 +1,27 @@
+name: Compilar hmod
+on: workflow_dispatch
+jobs:
+  hmod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: WandersTest3/Pojarush_Test3
+          ref: Pojarush-V4.0.0
+          path: pojarush
+      - run: |
+          rustup toolchain install 1.99.1 --component rust-src --target wasm32-unknown-unknown
+          rustup default 1.99.1
+      - run: cargo build -p cargo-horizon-mod
+        working-directory: pojarush/horizon
+      - run: |
+          unzip -q "*.zip" -d fonte
+          mkdir -p pojarush/horizon/target/mods/mod
+          cp -r fonte/durability-hud/. pojarush/horizon/target/mods/mod/
+          cd pojarush/horizon/target/mods/mod
+          ../../debug/cargo-horizon-mod horizon-mod build --wasm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: durability_hud
+          path: pojarush/horizon/target/mods/mod/target/horizon-mod/durability_hud.hmod
